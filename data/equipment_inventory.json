@@ -1,0 +1,46 @@
+{
+  "last_sync": "2026-07-11T08:15:00+02:00",
+  "warehouse": "Roma FCO staging",
+  "items": [
+    {
+      "sku": "SBC-HA-VM",
+      "category": "sbc",
+      "name": "Virtual SBC HA license",
+      "available": 8,
+      "reserved": 3,
+      "reorder_level": 2
+    },
+    {
+      "sku": "IPPH-STD-01",
+      "category": "ip_phone",
+      "name": "IP phone standard PoE",
+      "available": 74,
+      "reserved": 42,
+      "reorder_level": 20
+    },
+    {
+      "sku": "IPPH-EXEC-02",
+      "category": "ip_phone_exec",
+      "name": "IP phone executive display",
+      "available": 16,
+      "reserved": 9,
+      "reorder_level": 6
+    },
+    {
+      "sku": "ATA-2FXS-01",
+      "category": "ata",
+      "name": "ATA 2 FXS",
+      "available": 18,
+      "reserved": 11,
+      "reorder_level": 5
+    },
+    {
+      "sku": "SW-POE-24",
+      "category": "poe_switch",
+      "name": "Switch 24p PoE voice ready",
+      "available": 6,
+      "reserved": 4,
+      "reorder_level": 2
+    }
+  ]
+}

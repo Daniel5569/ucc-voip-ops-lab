@@ -1,0 +1,29 @@
+{
+  "timezone": "Europe/Rome",
+  "business_hours": {
+    "start": "09:00",
+    "end": "18:00",
+    "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+  },
+  "profiles": {
+    "standard": {
+      "intake_hours": 8,
+      "survey_hours": 48,
+      "activation_hours": 96,
+      "closure_hours": 24
+    },
+    "premium": {
+      "intake_hours": 4,
+      "survey_hours": 24,
+      "activation_hours": 72,
+      "closure_hours": 12
+    },
+    "national": {
+      "intake_hours": 2,
+      "survey_hours": 18,
+      "activation_hours": 48,
+      "closure_hours": 8
+    }
+  },
+  "risk_threshold_hours": 12
+}

@@ -1,0 +1,140 @@
+[
+  {
+    "id": "ORD-2026-0142",
+    "customer": "Roma Energia S.p.A.",
+    "crm_system": "Remedy",
+    "stage": "Collaudo",
+    "priority": "high",
+    "sla_profile": "national",
+    "created_at": "2026-07-08T09:15:00+02:00",
+    "sla_due": "2026-07-12T17:00:00+02:00",
+    "site": {
+      "city": "Roma",
+      "address": "Via Portuense 148",
+      "contact": "Laura Neri",
+      "window": "2026-07-11 14:00-17:00"
+    },
+    "service": {
+      "type": "SIP Trunk + UCC seat migration",
+      "channels": 60,
+      "extensions": 240,
+      "number_range": "+3906123400-+3906123499",
+      "codec_policy": ["G.711A", "G.729"],
+      "recording": true,
+      "redundancy": "dual SBC active/standby"
+    },
+    "network": {
+      "wan": "MPLS 100M",
+      "voice_vlan": 30,
+      "qos": "DSCP EF 46",
+      "sip_proxy": "sip.roma-energia.example",
+      "rtp_range": "10000-20000",
+      "public_ip": "198.51.100.14"
+    },
+    "devices_required": {
+      "sbc": 2,
+      "ip_phone": 35,
+      "ata": 4,
+      "poe_switch": 1
+    },
+    "tasks": [
+      {"name": "Ordine validato", "owner": "Back office", "status": "done"},
+      {"name": "Apparati prenotati", "owner": "Magazzino", "status": "done"},
+      {"name": "Sopralluogo completato", "owner": "Field", "status": "done"},
+      {"name": "Configurazione SBC/PBX", "owner": "VoIP specialist", "status": "done"},
+      {"name": "Collaudo chiamate", "owner": "NOC", "status": "active"},
+      {"name": "Chiusura tecnica", "owner": "PMO", "status": "todo"}
+    ]
+  },
+  {
+    "id": "ORD-2026-0156",
+    "customer": "Gruppo Adriatica Retail",
+    "crm_system": "Dewa",
+    "stage": "Pianificazione",
+    "priority": "medium",
+    "sla_profile": "premium",
+    "created_at": "2026-07-10T10:30:00+02:00",
+    "sla_due": "2026-07-15T12:00:00+02:00",
+    "site": {
+      "city": "Pescara",
+      "address": "Via Tiburtina Valeria 22",
+      "contact": "Marco Ferri",
+      "window": "2026-07-14 09:00-13:00"
+    },
+    "service": {
+      "type": "Hosted PBX + contact center basic",
+      "channels": 30,
+      "extensions": 86,
+      "number_range": "+3908522100-+3908522149",
+      "codec_policy": ["G.711A", "Opus"],
+      "recording": false,
+      "redundancy": "single SBC with warm spare"
+    },
+    "network": {
+      "wan": "FTTH business 1G",
+      "voice_vlan": 22,
+      "qos": "DSCP EF 46",
+      "sip_proxy": "sip.adriatica-retail.example",
+      "rtp_range": "12000-22000",
+      "public_ip": "203.0.113.44"
+    },
+    "devices_required": {
+      "sbc": 1,
+      "ip_phone": 24,
+      "ata": 2,
+      "poe_switch": 1
+    },
+    "tasks": [
+      {"name": "Ordine validato", "owner": "Back office", "status": "done"},
+      {"name": "Apparati prenotati", "owner": "Magazzino", "status": "active"},
+      {"name": "Sopralluogo da schedulare", "owner": "Field", "status": "todo"},
+      {"name": "Configurazione trunk", "owner": "VoIP specialist", "status": "todo"},
+      {"name": "Collaudo chiamate", "owner": "NOC", "status": "todo"}
+    ]
+  },
+  {
+    "id": "ORD-2026-0168",
+    "customer": "Sanita Nord Ambulatori",
+    "crm_system": "Simple",
+    "stage": "Verifica ordine",
+    "priority": "urgent",
+    "sla_profile": "national",
+    "created_at": "2026-07-11T07:45:00+02:00",
+    "sla_due": "2026-07-13T09:00:00+02:00",
+    "site": {
+      "city": "Milano",
+      "address": "Viale Monza 310",
+      "contact": "Irene Sala",
+      "window": "2026-07-12 10:00-12:00"
+    },
+    "service": {
+      "type": "UCC resilient voice breakout",
+      "channels": 45,
+      "extensions": 130,
+      "number_range": "+3902328800-+3902328879",
+      "codec_policy": ["G.711A", "G.729"],
+      "recording": true,
+      "redundancy": "dual SIP carrier"
+    },
+    "network": {
+      "wan": "SD-WAN dual access",
+      "voice_vlan": 42,
+      "qos": "DSCP EF 46",
+      "sip_proxy": "sip.sanitanord.example",
+      "rtp_range": "10000-20000",
+      "public_ip": "198.51.100.78"
+    },
+    "devices_required": {
+      "sbc": 2,
+      "ip_phone": 18,
+      "ata": 6,
+      "poe_switch": 1
+    },
+    "tasks": [
+      {"name": "Controllo dati ordine", "owner": "Back office", "status": "active"},
+      {"name": "Verifica numerazioni", "owner": "Carrier", "status": "todo"},
+      {"name": "Disponibilita apparati", "owner": "Magazzino", "status": "todo"},
+      {"name": "Pianificazione sopralluogo", "owner": "Field", "status": "todo"}
+    ]
+  }
+]

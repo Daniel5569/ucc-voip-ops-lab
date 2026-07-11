@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+.venv/
+dist/
+build/
+reports/*.generated.json
+reports/*.cfg
+reports/*.txt
+.DS_Store

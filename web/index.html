@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>UCC VoIP Ops Lab</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigazione principale">
+        <a class="brand" href="#ops" aria-label="UCC VoIP Ops Lab">
+          <span class="brand-mark">UV</span>
+          <span>
+            <strong>UCC VoIP</strong>
+            <small>Ops Lab</small>
+          </span>
+        </a>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="ops" title="Ordini">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16M4 12h16M4 19h10" /></svg>
+            <span>Ordini</span>
+          </button>
+          <button class="nav-item" data-view="sla" title="SLA">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6v6l4 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+            <span>SLA</span>
+          </button>
+          <button class="nav-item" data-view="inventory" title="Apparati">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l9-4 9 4-9 4-9-4Zm0 5l9 4 9-4M3 17l9 4 9-4" /></svg>
+            <span>Apparati</span>
+          </button>
+          <button class="nav-item" data-view="testing" title="Collaudo">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /></svg>
+            <span>Collaudo</span>
+          </button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="signal-dot"></span>
+          <span>CRM sync: Dewa, Remedy, Simple</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <h1>Service Delivery Control</h1>
+            <p>Ordini UCC/VoIP, apparati, SLA e collaudo.</p>
+          </div>
+          <div class="topbar-actions">
+            <div class="search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.3-4.3M10.8 18a7.2 7.2 0 1 1 0-14.4 7.2 7.2 0 0 1 0 14.4Z" /></svg>
+              <input id="searchInput" type="search" placeholder="Cerca cliente, ordine, CRM" />
+            </div>
+            <button class="primary-action" id="activateButton">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+              Attiva servizio
+            </button>
+          </div>
+        </header>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+        <section class="kpi-grid" aria-label="Indicatori">
+          <article class="kpi">
+            <span>Ordini aperti</span>
+            <strong id="openOrders">0</strong>
+            <small id="openOrdersDelta">in gestione</small>
+          </article>
+          <article class="kpi accent-teal">
+            <span>Collaudi passati</span>
+            <strong id="passedTests">0</strong>
+            <small>MOS e RTP ok</small>
+          </article>
+          <article class="kpi accent-amber">
+            <span>SLA a rischio</span>
+            <strong id="riskOrders">0</strong>
+            <small>entro 48 ore</small>
+          </article>
+          <article class="kpi accent-red">
+            <span>Blocchi tecnici</span>
+            <strong id="blockedOrders">0</strong>
+            <small>azione richiesta</small>
+          </article>
+        </section>
+
+        <section class="control-row" aria-label="Filtri operativi">
+          <div class="segmented" role="tablist" aria-label="Filtro ordini">
+            <button class="segment active" data-filter="all">Tutti</button>
+            <button class="segment" data-filter="risk">A rischio</button>
+            <button class="segment" data-filter="field">Sopralluogo</button>
+            <button class="segment" data-filter="test">Collaudo</button>
+          </div>
+          <div class="mini-status">
+            <span class="chip ok">SIP OPTIONS 99.9%</span>
+            <span class="chip warn">2 finestre field</span>
+            <span class="chip">Magazzino FCO</span>
+          </div>
+        </section>
+
+        <label class="mobile-filter">
+          <span>Filtro ordini</span>
+          <select id="mobileFilter">
+            <option value="all">Tutti</option>
+            <option value="risk">A rischio</option>
+            <option value="field">Sopralluogo</option>
+            <option value="test">Collaudo</option>
+          </select>
+        </label>
+
+        <div class="dashboard-grid">
+          <section class="panel workflow-panel" id="ops">
+            <div class="panel-heading">
+              <h2>Workflow commesse</h2>
+              <span id="filterLabel">Tutti gli ordini</span>
+            </div>
+            <div class="workflow-board" id="workflowBoard"></div>
+          </section>
+
+          <section class="panel detail-panel" id="orderDetail" aria-live="polite"></section>
+
+          <section class="panel topology-panel">
+            <div class="panel-heading">
+              <h2>Topologia servizio</h2>
+              <span id="topologyCustomer">Seleziona ordine</span>
+            </div>
+            <img src="assets/topology.svg" alt="Schema UCC e VoIP con cliente, SBC, PBX e carrier SIP" />
+          </section>
+
+          <section class="panel inventory-panel" id="inventory">
+            <div class="panel-heading">
+              <h2>Disponibilita apparati</h2>
+              <span>Sync 08:15</span>
+            </div>
+            <div id="inventoryList"></div>
+          </section>
+
+          <section class="panel schedule-panel" id="sla">
+            <div class="panel-heading">
+              <h2>Piano SLA e sopralluoghi</h2>
+              <span>Europe/Rome</span>
+            </div>
+            <div id="scheduleList"></div>
+          </section>
+
+          <section class="panel test-panel" id="testing">
+            <div class="panel-heading">
+              <h2>Collaudo tecnico</h2>
+              <span id="testStatus">Pronto</span>
+            </div>
+            <div id="testConsole" class="test-console"></div>
+            <div class="panel-actions">
+              <button class="secondary-action" id="configButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" /></svg>
+                Genera config
+              </button>
+              <button class="secondary-action" id="testButton">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" /></svg>
+                Esegui test
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
