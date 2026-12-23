@@ -1,6 +1,6 @@
 # UCC VoIP Ops Lab
 
-Repo portfolio per dimostrare competenze da **Specialista Unified Communication & Collaboration (UCC) e VoIP**: gestione end-to-end dell'ordine, verifica apparati, SLA, sopralluoghi, configurazione SIP/PBX/SBC, collaudo e chiusura tecnica.
+Demo del flusso di un ordine UCC/VoIP: controllo dei dati, apparati, SLA, configurazione PJSIP e collaudo **simulato**. Non è mai stata collegata a un centralino o a una linea vera: i risultati delle chiamate sono generati dal programma.
 
 Questa demo usa dati sintetici e non contiene credenziali o informazioni reali di clienti.
 
@@ -33,11 +33,9 @@ python scripts/run_activation_demo.py ORD-2026-0142 --json reports/activation.ge
 
 Su Windows, se `python` apre il launcher Microsoft Store, usa `py -3` oppure il percorso del tuo Python installato.
 
-## Come vendere questa repo in colloquio
+## Cosa fa, passo per passo
 
-Questa non e una semplice app grafica. E un piccolo laboratorio operativo che simula il lavoro reale richiesto:
-
-1. Prende in carico una commessa da CRM.
+1. Prende un ordine da un file JSON (nessun CRM collegato).
 2. Controlla dati ordine, numerazioni, VLAN, QoS, RTP e disponibilita apparati.
 3. Pianifica le attivita in base a SLA e finestra di sopralluogo.
 4. Produce configurazione tecnica ripetibile.
@@ -46,7 +44,7 @@ Questa non e una semplice app grafica. E un piccolo laboratorio operativo che si
 
 ## Mappa requisiti
 
-| Requisito annuncio | Evidenza nella repo |
+| Argomento | Evidenza nella repo |
 | --- | --- |
 | Gestione ciclo ordine-attivazione-chiusura | `web/index.html`, `ucc_ops/workflow.py`, `docs/RUNBOOK_OPERATIVO.md` |
 | Verifica ordine e apparati | `ucc_ops/validators.py`, `data/equipment_inventory.json` |
